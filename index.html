@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SkyCast | Advanced Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">☀</span>
+            <h2>SkyCast</h2>
+        </div>
+
+        <p class="side-label">MENU</p>
+
+        <nav>
+            <a href="#overview" class="nav-link active">☁ Overview</a>
+            <a href="#hourly" class="nav-link">◷ Hourly Forecast</a>
+            <a href="#weekly" class="nav-link">▦ Weekly Forecast</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>WEATHER INSIGHTS</p>
+            <h3>Stay ahead of the weather.</h3>
+            <p>Plan your day with accurate weather updates.</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="overview">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">WEATHER DASHBOARD</p>
+                <h1>Weather Overview</h1>
+                <p id="todayDate">Loading date...</p>
+            </div>
+
+            <div class="top-actions">
+                <button id="unitToggle" class="unit-btn">°C / °F</button>
+                <button id="locationBtn" class="location-btn">
+                    ◎ My Location
+                </button>
+            </div>
+        </header>
+
+        <!-- SEARCH -->
+        <section class="search-section">
+            <form id="searchForm">
+                <span>⌕</span>
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city (e.g. Hyderabad, London...)"
+                    autocomplete="off"
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            <p id="statusMessage">Search for a city to see its weather.</p>
+        </section>
+
+        <!-- CURRENT WEATHER -->
+        <section class="weather-hero">
+
+            <div class="hero-left">
+                <p class="eyebrow">CURRENT WEATHER</p>
+
+                <h2 id="cityName">Loading...</h2>
+                <p id="countryName">Please wait</p>
+
+                <div class="temperature">
+                    <span id="temperature">--</span>
+                    <span class="degree" id="degreeSymbol">°C</span>
+                </div>
+
+                <h3 id="weatherDescription">Loading weather...</h3>
+
+                <p id="feelsLike">Feels like --°</p>
+            </div>
+
+            <div class="hero-right">
+                <div class="weather-icon" id="weatherIcon">☀️</div>
+                <p id="weatherDay">Today</p>
+            </div>
+
+        </section>
+
+        <!-- WEATHER DETAILS -->
+        <section class="section-block">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WEATHER DETAILS</p>
+                    <h2>Today's Highlights</h2>
+                </div>
+            </div>
+
+            <div class="highlights-grid">
+
+                <div class="highlight-card">
+                    <span>💧</span>
+                    <p>Humidity</p>
+                    <h2 id="humidity">--%</h2>
+                </div>
+
+                <div class="highlight-card">
+                    <span>🌬️</span>
+                    <p>Wind Speed</p>
+                    <h2 id="windSpeed">-- km/h</h2>
+                </div>
+
+                <div class="highlight-card">
+                    <span>☀️</span>
+                    <p>UV Index</p>
+                    <h2 id="uvIndex">--</h2>
+                </div>
+
+                <div class="highlight-card">
+                    <span>🌧️</span>
+                    <p>Rain Chance</p>
+                    <h2 id="rainChance">--%</h2>
+                </div>
+
+                <div class="highlight-card">
+                    <span>🌅</span>
+                    <p>Sunrise</p>
+                    <h2 id="sunrise">--:--</h2>
+                </div>
+
+                <div class="highlight-card">
+                    <span>🌇</span>
+                    <p>Sunset</p>
+                    <h2 id="sunset">--:--</h2>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HOURLY FORECAST -->
+        <section class="section-block" id="hourly">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEXT HOURS</p>
+                    <h2>Hourly Forecast</h2>
+                </div>
+            </div>
+
+            <div class="hourly-grid" id="hourlyForecast">
+                <p>Loading hourly forecast...</p>
+            </div>
+
+        </section>
+
+        <!-- WEEKLY FORECAST -->
+        <section class="section-block" id="weekly">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">NEXT 7 DAYS</p>
+                    <h2>Weekly Forecast</h2>
+                </div>
+            </div>
+
+            <div class="weekly-list" id="weeklyForecast">
+                <p>Loading weekly forecast...</p>
+            </div>
+
+        </section>
+
+        <!-- RECENT SEARCHES -->
+        <section class="section-block">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SEARCH HISTORY</p>
+                    <h2>Recent Cities</h2>
+                </div>
+                <button id="clearHistory" class="clear-btn">Clear</button>
+            </div>
+
+            <div id="recentCities" class="recent-cities">
+                <p>No recent searches</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>SkyCast Weather Dashboard | Built with HTML, CSS & JavaScript</p>
+            <p>Weather data provided by Open-Meteo</p>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
